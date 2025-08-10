@@ -9,11 +9,18 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 from datetime import datetime
-import pandas as pd
+try:
+    import pandas as pd  # optional; not required for DB operations
+except Exception:
+    pd = None
 
 class DatabaseManager:
     def __init__(self, db_path: str = "data/hle_quiz.db"):
         self.db_path = db_path
+        # Ensure parent directory exists (e.g., data/)
+        parent_dir = os.path.dirname(self.db_path)
+        if parent_dir and not os.path.exists(parent_dir):
+            os.makedirs(parent_dir, exist_ok=True)
         self.init_database()
     
     def init_database(self):
